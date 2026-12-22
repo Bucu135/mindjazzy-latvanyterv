@@ -392,13 +392,29 @@ h2{font-size:clamp(34px,min(5vw,7.4vh),76px)}
 .book .price{font:600 22px/1 var(--serif);color:var(--crimson);margin:14px 0 6px;font-variant-numeric:lining-nums}
 .ftr-logo{display:inline-block}
 
-/* preview-only colour switch: red (default) / gold */
-.theme-sw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font:600 13px/1 var(--sans);box-shadow:0 6px 24px rgba(23,17,15,.12);transform:translate3d(0,0,0)}
-.theme-sw span{color:var(--mute);margin-right:4px}
-.theme-sw button{padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px}
-.theme-sw button.on{background:var(--ink);color:#fff}
-html.theme-gold{--crimson:#8A6526;--crimson-d:#5C4317}
-html.theme-gold .mast{color:#A87F33}
-html.theme-gold .feature,html.theme-gold .spread,html.theme-gold .ribbon-band{background:#1C1512}
-html.theme-gold .ribbon-edge{fill:#1C1512}
-html.theme-gold .ribbon-band{border-bottom-color:#A87F33}
+/* ---------- 12-22: GOLD is the brand colour (Jázmin) — real metallic gold, not yellow ---------- */
+:root{
+  --crimson:#7E5A1E;            /* small text / lines on light: deep gold */
+  --crimson-d:#5A3F12;
+  --gold:#CFA65A;               /* solid gold on dark */
+  --gold-t:#7E5A1E;
+  --night:#1C1512;              /* dark sections: black-brown */
+  --g-dark:linear-gradient(165deg,#6E4C14 0%,#A87C2C 30%,#C99B45 48%,#8C6420 70%,#B48838 100%);
+  --g-light:linear-gradient(165deg,#B8893A 0%,#E8C978 28%,#FFF0BE 46%,#D2A450 64%,#A97A2C 82%,#E2BF6E 100%);
+  --g-btn:linear-gradient(110deg,#B8893A 0%,#E6C574 30%,#F8E6AE 48%,#D3A752 66%,#B08232 100%);
+}
+.feature,.spread,.ribbon-band{background:var(--night)}
+.ribbon-edge{fill:var(--night)}
+.ribbon-band{border-bottom:3px solid transparent;border-image:var(--g-btn) 1}
+/* metallic text */
+.mast span,h2 em,.facts b,.book .price,.sig{background:var(--g-dark);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.mast span{padding-bottom:.04em}
+.feature h2 em,.videos h2 em,.call h2 em,.spread blockquote::before,.ribbon-track i{background:var(--g-light);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 em{padding-right:.06em}
+/* metallic buttons + badges, dark text on gold */
+.btn,.btn-gold{background:var(--g-btn);background-size:200% 100%;background-position:0 0;color:var(--ink);transition:background-position .6s,transform .3s,box-shadow .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(126,90,30,.18)}
+.btn:hover,.btn-gold:hover{background:var(--g-btn);background-size:200% 100%;background-position:100% 0;transform:translateY(-2px)}
+.gift-stamp,.vplay{background:var(--g-btn);color:var(--ink)}
+.book{border-top:5px solid transparent;border-image:var(--g-btn) 1}
+.book+.book{border-image:var(--g-dark) 1}
+.intro-frame::before{border-color:#B8893A}
