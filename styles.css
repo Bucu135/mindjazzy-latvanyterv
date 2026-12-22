@@ -375,3 +375,30 @@ h2{font-size:clamp(34px,min(5vw,7.4vh),76px)}
   .intro-img img{aspect-ratio:3/4;object-position:50% 12%}
   .intro-img{justify-self:stretch}
 }
+
+/* ---------- 12-22: Tamás feedback ---------- */
+/* intro portrait: the gold frame hugs the photo only, not the caption; smaller offset on phones */
+.intro-img::before{content:none}
+.intro-frame{position:relative;display:block;width:fit-content;max-width:100%}
+.intro-frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--gold);z-index:-1;pointer-events:none}
+@media (max-width:1080px){
+  .intro-frame{width:auto;margin-right:10px}
+  .intro-frame::before{inset:10px -10px -10px 10px}
+  .intro-img figcaption{margin-top:24px}
+}
+/* courses */
+.courses{background:var(--paper)}
+.courses .book{background:var(--cream)}
+.book .price{font:600 22px/1 var(--serif);color:var(--crimson);margin:14px 0 6px;font-variant-numeric:lining-nums}
+.ftr-logo{display:inline-block}
+
+/* preview-only colour switch: red (default) / gold */
+.theme-sw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;font:600 13px/1 var(--sans);box-shadow:0 6px 24px rgba(23,17,15,.12);transform:translate3d(0,0,0)}
+.theme-sw span{color:var(--mute);margin-right:4px}
+.theme-sw button{padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px}
+.theme-sw button.on{background:var(--ink);color:#fff}
+html.theme-gold{--crimson:#8A6526;--crimson-d:#5C4317}
+html.theme-gold .mast{color:#A87F33}
+html.theme-gold .feature,html.theme-gold .spread,html.theme-gold .ribbon-band{background:#1C1512}
+html.theme-gold .ribbon-edge{fill:#1C1512}
+html.theme-gold .ribbon-band{border-bottom-color:#A87F33}

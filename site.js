@@ -90,3 +90,18 @@
 
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 })();
+
+// preview-only colour switch (?arany / ?piros, remembered)
+(() => {
+  const root = document.documentElement, sw = document.querySelector('.theme-sw');
+  if (!sw) return;
+  const q = location.search;
+  let t = /arany|gold/.test(q) ? 'gold' : /piros|red/.test(q) ? 'red' : (localStorage.getItem('mj-theme') || 'red');
+  const set = v => {
+    t = v; root.classList.toggle('theme-gold', v === 'gold');
+    sw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.theme === v));
+    try { localStorage.setItem('mj-theme', v); } catch (e) {}
+  };
+  sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => set(b.dataset.theme)));
+  set(t);
+})();
