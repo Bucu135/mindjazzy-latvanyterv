@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Academia Mindjazzy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--night);color:#F4EDE2;min-height:100svh;display:flex;flex-direction:column}
+  .wl-top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
+  .wl-top img{height:30px}
+  .wl-top a{font-size:15px;color:#CFC3B2}
+  .wl{flex:1;display:grid;place-items:center;padding:30px var(--pad) 70px}
+  .wl-in{max-width:640px;width:100%}
+  .wl h1{font:600 clamp(40px,6vw,72px)/1.04 var(--serif);letter-spacing:-.02em;margin:18px 0 22px}
+  .wl h1 em{font-style:italic;font-weight:400;background:var(--g-light);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .wl-lead{font:400 20px/1.5 var(--serif);color:#E6DCCD;margin-bottom:34px}
+  .wl .ac-steps li{font-size:17px}
+  .wl .btn{margin:34px 0 18px;width:100%;padding:22px 30px;font-size:17px}
+  .wl-help{font-size:15px;color:#B9AC99}
+  .wl-help a{color:#F4EDE2;text-decoration-color:var(--gold);text-underline-offset:3px}
+  .demo{background:#2A211C;color:#CFC3B2;font-size:14px;text-align:center;padding:10px var(--pad)}
+</style>
+</head>
+<body>
+<p class="demo">Preview: on the live site this page opens after a successful payment.</p>
+<header class="wl-top">
+  <a href="index.html"><img src="img/mindjazzy-logo-horiz-gold.svg" alt="Mindjazzy — home"></a>
+  <a href="index.html">← Back to the site</a>
+</header>
+<main class="wl"><div class="wl-in">
+  <p class="kicker kicker-light">Payment received · thank you</p>
+  <h1>Welcome to<br><em>Academia Mindjazzy.</em></h1>
+  <p class="wl-lead">One last step: join our private Facebook group. It takes less than a minute.</p>
+  <ol class="ac-steps">
+    <li><b>1</b><span>Open the group with the button below and tap <strong>Join group</strong>.</span></li>
+    <li><b>2</b><span>Facebook asks one question — write the <strong>e-mail address you paid with</strong>.</span></li>
+    <li><b>3</b><span>We check it and let you in, usually within a day. See you inside!</span></li>
+  </ol>
+  <a class="btn" href="#" rel="noopener">Open the Facebook group</a>
+  <p class="wl-help">Any trouble? Write to us on <a href="https://wa.me/40758560015">WhatsApp</a> or at <a href="mailto:office@mindjazzy.com">office@mindjazzy.com</a>.</p>
+</div></main>
+</body>
+</html>
