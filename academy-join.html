@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Academia Mindjazzy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{background:var(--cream);min-height:100svh;display:flex;flex-direction:column}
+  .jn-top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);border-bottom:1px solid var(--line)}
+  .jn-top img{height:30px}
+  .jn-top a{font-size:15px;color:var(--mute)}
+  .jn-steps{display:flex;gap:28px;font:600 14px/1 var(--sans);color:var(--mute)}
+  .jn-steps span{display:flex;align-items:center;gap:9px}
+  .jn-steps b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--serif);border:1px solid var(--line)}
+  .jn-steps .on{color:var(--ink)}
+  .jn-steps .on b{background:var(--g-btn);border-color:transparent;color:var(--ink)}
+  .jn{flex:1;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:start;padding:clamp(40px,6vw,80px) var(--pad) 80px;max-width:1280px;width:100%;margin:0 auto}
+  .jn h1{font:600 clamp(36px,4.4vw,58px)/1.05 var(--serif);letter-spacing:-.02em;margin-bottom:26px}
+  .jn h1 em{font-style:italic;font-weight:400;background:var(--g-dark);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  .jn .ac-card{padding:clamp(26px,3vw,40px)}
+  .jn .ac-price{margin:14px 0 8px}
+  .jn .ac-price b{font-size:clamp(56px,5.5vw,80px)}
+  .jn-inc{list-style:none;margin-top:22px;display:grid;gap:8px;font-size:15px;color:#E6DCCD}
+  .jn-inc li::before{content:"✦  ";color:var(--gold)}
+  .pay{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3.4vw,44px)}
+  .pay h2{font:600 26px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:6px}
+  .pay-sub{color:var(--mute);font-size:15px;margin-bottom:22px;display:flex;align-items:center;gap:8px}
+  .slot-pay{border:2px dashed #CDB98F;background:repeating-linear-gradient(135deg,#FBF7EF 0 14px,#F6EFE2 14px 28px);min-height:360px;display:grid;place-items:center;text-align:center;padding:30px;border-radius:4px}
+  .slot-pay strong{display:block;font:600 22px/1.2 var(--serif);margin:14px 0 8px}
+  .slot-pay p{color:var(--mute);font-size:15px;max-width:26em;margin:0 auto}
+  .slot-pay .ico{width:54px;height:54px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--g-btn);font-size:22px}
+  .slot-pay .methods{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .slot-pay .methods span{font:600 13px/1 var(--sans);padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:999px}
+  .terms{display:flex;gap:12px;align-items:flex-start;margin:22px 0 8px;font-size:15px;color:#3b302b}
+  .terms input{width:20px;height:20px;margin-top:2px;accent-color:#8C6420;flex:none}
+  .terms a{color:var(--crimson)}
+  .pay .btn{width:100%;margin-top:14px;padding:21px 30px;font-size:17px}
+  .pay-note{margin-top:14px;font-size:14px;color:var(--mute);text-align:center}
+  .demo{background:#2A211C;color:#CFC3B2;font-size:14px;text-align:center;padding:10px var(--pad)}
+  @media (max-width:900px){.jn{grid-template-columns:1fr}.jn-steps{display:none}.slot-pay{min-height:300px}}
+</style>
+</head>
+<body>
+<p class="demo">Előnézet: a szaggatott keretes helyre kerül a Stripe fizetési ablaka.</p>
+<header class="jn-top">
+  <a href="index.html"><img src="img/mindjazzy-logo-horiz.svg" alt="Mindjazzy — home"></a>
+  <div class="jn-steps" aria-label="Steps"><span class="on"><b>1</b>Payment</span><span><b>2</b>Join the group</span></div>
+  <a href="index.html#academy">← Back</a>
+</header>
+
+<main class="jn">
+  <div>
+    <p class="kicker">Academia Mindjazzy</p>
+    <h1>You’re one step<br><em>from the group.</em></h1>
+    <div class="ac-card">
+      <p class="ac-tag">Monthly membership</p>
+      <p class="ac-price"><b>35 €</b><span>/ month<br>170 RON</span></p>
+      <p class="ac-fine">Renews monthly · cancel any time</p>
+      <ul class="jn-inc">
+        <li>Live teaching &amp; videos</li>
+        <li>Q&amp;A — answers to your questions</li>
+        <li>Challenges &amp; tasks we solve together</li>
+        <li>Help on WhatsApp · accountability</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="pay" aria-labelledby="pay-h">
+    <h2 id="pay-h">Payment</h2>
+    <p class="pay-sub">🔒 Secure payment by Stripe — we never see your card details.</p>
+
+    <!-- STRIPE: ide jön az Embedded Checkout (vagy a Payment Link gombja) -->
+    <div class="slot-pay" id="stripe-checkout">
+      <div>
+        <div class="ico">🔒</div>
+        <strong>Stripe fizetési ablak helye</strong>
+        <p>Ide töltődik be a biztonságos fizetés: név, e-mail, kártyaadatok — a Stripe saját felületén.</p>
+        <div class="methods"><span>Card</span><span>Apple Pay</span><span>Google Pay</span></div>
+      </div>
+    </div>
+
+    <label class="terms"><input type="checkbox" checked disabled> <span>I agree to the <a href="#">Terms</a> and the <a href="#">Privacy policy</a>. The membership renews every month until I cancel it.</span></label>
+    <a href="academy-welcome.html" class="btn">Continue (demo) →</a>
+    <p class="pay-note">After payment you’ll get the link to the private Facebook group right away.</p>
+  </section>
+</main>
+</body>
+</html>
