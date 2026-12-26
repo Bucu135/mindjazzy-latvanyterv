@@ -39,6 +39,12 @@ textarea:focus,input:focus{outline:2px solid #D3A752;outline-offset:1px}
 .done p{margin:0 0 16px;color:#D9CDBB}
 .btn{display:inline-block;border:0;cursor:pointer;font:700 16px Figtree,sans-serif;color:var(--ink);background:var(--g-btn);background-size:200% 100%;padding:14px 26px;border-radius:40px;transition:background-position .4s}
 .btn:hover{background-position:100% 0}
+.btn{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.btn:focus{outline:none}.btn:focus-visible{outline:2px solid #E8C978;outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn-o{background:transparent;color:#F4EBDD;box-shadow:inset 0 0 0 1.5px #CFA65A}
+.hint{font-size:14px;margin:18px 0 6px!important}
+#out{min-height:220px;background:#2A211C;color:#F4EBDD;border-color:#4A3D33;font-size:14px}
 .ok{display:none;margin-top:12px;color:#E8C978;font-weight:600}
 .ok.on{display:block}
 .saved{font-size:13px;color:var(--soft);float:right}
@@ -262,9 +268,16 @@ textarea:focus,input:focus{outline:2px solid #D3A752;outline-offset:1px}
 
 <div class="done">
   <h2>Köszönöm!</h2>
-  <p>Nyomd meg a gombot, majd illeszd be a szöveget a WhatsAppba, és küldd el nekem.</p>
-  <button class="btn" type="button" id="copy">Válaszok másolása</button>
+  <p>Nyomd meg a gombot: telefonon felugrik a megosztás, ott válaszd a WhatsAppot és engem.</p>
+  <div class="acts">
+    <button class="btn" type="button" id="share">Válaszok elküldése</button>
+    <button class="btn btn-o" type="button" id="copy">Másolás</button>
+  </div>
   <p class="ok" id="ok">Kimásolva! Most illeszd be a WhatsAppba.</p>
+  <div id="outw" hidden>
+    <p class="hint">Ha a gomb nem működik: tartsd az ujjad a szövegen, „Összes kijelölése”, majd „Másolás”, és illeszd be a WhatsAppba.</p>
+    <textarea id="out" readonly></textarea>
+  </div>
 </div>
 </form>
 </div>
@@ -305,14 +318,28 @@ textarea:focus,input:focus{outline:2px solid #D3A752;outline-offset:1px}
   }
   f.addEventListener('input',save);f.addEventListener('change',save);
   load();count();
-  document.getElementById('copy').addEventListener('click',function(){
-    var t='Mindjazzy kérdőív — válaszok\n\n'+qs.map(function(q){
+  function text(){
+    return 'Mindjazzy kérdőív — válaszok\n\n'+qs.map(function(q){
       var title=q.querySelector('p').textContent.split('.')[0];
       return title+'. '+q.dataset.q+': '+(answer(q)||'(nincs válasz)');
     }).join('\n');
-    function ok(){document.getElementById('ok').classList.add('on')}
-    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fallback)}else fallback();
-    function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}
+  }
+  var out=document.getElementById('out'),outw=document.getElementById('outw'),okEl=document.getElementById('ok');
+  function show(t){out.value=t;outw.hidden=false}
+  /* szinkron másolás a kattintáson belül (iOS-en is), utána a Clipboard API */
+  function copy(t){
+    show(t);var done=false;
+    try{out.removeAttribute('readonly');out.focus();out.setSelectionRange(0,t.length);done=document.execCommand('copy');out.setAttribute('readonly','');out.blur()}catch(e){}
+    if(done){okEl.classList.add('on');return}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){okEl.classList.add('on')},function(){outw.scrollIntoView({block:'center'})});
+    }else outw.scrollIntoView({block:'center'});
+  }
+  document.getElementById('copy').addEventListener('click',function(){copy(text())});
+  document.getElementById('share').addEventListener('click',function(){
+    var t=text();
+    if(navigator.share){navigator.share({text:t}).catch(function(e){if(e&&e.name!=='AbortError')copy(t)})}
+    else copy(t);
   });
 })();
 </script>
