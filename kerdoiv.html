@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kérdőív — Mindjazzy weboldal</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1512;--paper:#FBF7F0;--line:#E5DACA;--gold:#A87C2C;--soft:#6B5E52;
+  --g-btn:linear-gradient(110deg,#B8893A 0%,#E6C574 30%,#F8E6AE 48%,#D3A752 66%,#B08232 100%);
+  --g-dark:linear-gradient(165deg,#6E4C14 0%,#A87C2C 30%,#C99B45 48%,#8C6420 70%,#B48838 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 120px}
+header img{height:34px}
+h1{font:600 clamp(32px,6vw,46px)/1.15 Fraunces,serif;margin:28px 0 12px}
+h1 em{background:var(--g-dark);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);margin:0 0 8px}
+.prog{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--line);margin:24px 0 8px;font-size:14px;color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g-btn);transition:width .3s}
+fieldset{border:0;margin:40px 0 0;padding:0}
+legend{font:600 24px/1.2 Fraunces,serif;padding:0;margin-bottom:6px}
+legend span{color:var(--gold);font-size:15px;font-family:Figtree,sans-serif;font-weight:700;letter-spacing:.08em;display:block;margin-bottom:4px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-top:14px}
+.q>p{margin:0 0 4px;font-weight:600}
+.q>small{display:block;color:var(--soft);font-size:14px;margin-bottom:10px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.q input[type=radio],.q input[type=checkbox]{accent-color:#A87C2C;width:18px;height:18px;margin-top:3px;flex:none}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);margin-top:6px}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid #D3A752;outline-offset:1px}
+.pre{background:var(--paper);border-left:3px solid #D3A752;padding:10px 12px;font-size:15px;border-radius:0 8px 8px 0;margin:6px 0 10px}
+.done{margin-top:48px;background:var(--ink);color:#F4EBDD;border-radius:18px;padding:26px}
+.done h2{font:600 26px/1.2 Fraunces,serif;margin:0 0 8px}
+.done p{margin:0 0 16px;color:#D9CDBB}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 16px Figtree,sans-serif;color:var(--ink);background:var(--g-btn);background-size:200% 100%;padding:14px 26px;border-radius:40px;transition:background-position .4s}
+.btn:hover{background-position:100% 0}
+.ok{display:none;margin-top:12px;color:#E8C978;font-weight:600}
+.ok.on{display:block}
+.saved{font-size:13px;color:var(--soft);float:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/mindjazzy-logo-horiz.svg" alt="Mindjazzy"></header>
+
+<h1>Kérdőív a <em>weboldalhoz</em></h1>
+<p class="lead">Szia Jázmin! Ezekre a kérdésekre van szükségem, hogy az oldal jogilag rendben legyen, és be tudjam kötni a fizetést. Ahol nem tudod a választ, nyugodtan hagyd üresen, vagy írd oda, hogy „nem tudom”.</p>
+<p class="lead">A válaszaid ebben a böngészőben automatikusan mentődnek, így bármikor abbahagyhatod és folytathatod. A végén egy gombbal kimásolod, és elküldöd nekem WhatsAppon.</p>
+
+<div class="prog"><span id="cnt">0</span> / <span id="tot">0</span> megválaszolva <span class="saved" id="saved"></span><div class="bar"><i id="bar"></i></div></div>
+
+<form id="f" onsubmit="return false">
+
+<fieldset>
+<legend><span>1 · CÉG</span>Cégadatok</legend>
+
+<div class="q" data-q="Cégadatok jók?">
+  <p>1. Ezek a cégadatok szerepeljenek az oldalon?</p>
+  <div class="pre">Rubia Optika SRL · J19/7/2021 · CUI RO43531286 · Str. Mihai Eminescu nr. 10C, Odorheiu Secuiesc</div>
+  <label><input type="radio" name="q1" value="Igen, jók">Igen, jók</label>
+  <label><input type="radio" name="q1" value="Nem, javítás kell">Nem, javítás kell (írd lent)</label>
+  <textarea name="q1x" placeholder="Javítás, ha kell"></textarea>
+</div>
+
+<div class="q" data-q="ÁFA-fizető?">
+  <p>2. A cég ÁFA-fizető (plătitor de TVA)?</p>
+  <small>Ha igen, az árak mellé ki kell írni, hogy tartalmazzák az ÁFÁ-t.</small>
+  <label><input type="radio" name="q2" value="Igen">Igen</label>
+  <label><input type="radio" name="q2" value="Nem">Nem</label>
+  <label><input type="radio" name="q2" value="Nem tudom, megkérdezem a könyvelőt">Nem tudom, megkérdezem a könyvelőt</label>
+</div>
+
+<div class="q" data-q="Elérhetőség az oldalon">
+  <p>3. Jó ez a telefonszám és e-mail az oldalon?</p>
+  <div class="pre">+40 758 560 015 · office@mindjazzy.com</div>
+  <label><input type="radio" name="q3" value="Igen">Igen</label>
+  <label><input type="radio" name="q3" value="Más legyen">Más legyen (írd lent)</label>
+  <input type="text" name="q3x" placeholder="Helyes telefon / e-mail">
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>2 · ACADEMY</span>Az előfizetés szabályai</legend>
+
+<div class="q" data-q="Ár">
+  <p>4. Marad a havi 35 € / 170 RON?</p>
+  <small>Melyik pénznemben vonja le a Stripe? (Választhatunk egyet, vagy mindkettőt.)</small>
+  <label><input type="radio" name="q4" value="Igen, RON-ban">Igen, RON-ban (170 RON)</label>
+  <label><input type="radio" name="q4" value="Igen, euróban">Igen, euróban (35 €)</label>
+  <label><input type="radio" name="q4" value="Igen, mindkettőben">Mindkettőben, a vevő választ</label>
+  <label><input type="radio" name="q4" value="Más ár">Más ár (írd lent)</label>
+  <input type="text" name="q4x" placeholder="Pontos ár">
+</div>
+
+<div class="q" data-q="Lemondás után meddig marad bent?">
+  <p>5. Ha valaki lemondja, meddig marad bent a csoportban?</p>
+  <label><input type="radio" name="q5" value="A már kifizetett hónap végéig">A már kifizetett hónap végéig</label>
+  <label><input type="radio" name="q5" value="Azonnal kikerül">Azonnal kikerül</label>
+  <label><input type="radio" name="q5" value="Más">Más (írd lent)</label>
+  <input type="text" name="q5x" placeholder="Egyéb">
+</div>
+
+<div class="q" data-q="Visszatérítés">
+  <p>6. Van visszatérítés?</p>
+  <small>Digitális tartalomnál nem kötelező, ha a vevő a fizetéskor bepipálja, hogy azonnal hozzáfér.</small>
+  <label><input type="radio" name="q6" value="Nincs visszatérítés">Nincs visszatérítés</label>
+  <label><input type="radio" name="q6" value="Az első 14 napban igen">Az első 14 napban igen</label>
+  <label><input type="radio" name="q6" value="Más">Más (írd lent)</label>
+  <input type="text" name="q6x" placeholder="Egyéb">
+</div>
+
+<div class="q" data-q="Sikertelen fizetés">
+  <p>7. Ha valakinek nem megy át a fizetés (pl. lejárt a kártyája), hány nap múlva kerüljön ki?</p>
+  <small>A Stripe ez alatt többször újrapróbálja, és e-mailben szól a tagnak.</small>
+  <label><input type="radio" name="q7" value="3 nap">3 nap</label>
+  <label><input type="radio" name="q7" value="7 nap">7 nap</label>
+  <label><input type="radio" name="q7" value="14 nap">14 nap</label>
+  <label><input type="radio" name="q7" value="Más">Más (írd lent)</label>
+  <input type="text" name="q7x" placeholder="Egyéb">
+</div>
+
+<div class="q" data-q="Éves opció">
+  <p>8. Legyen éves előfizetés is (kedvezménnyel)?</p>
+  <label><input type="radio" name="q8" value="Nem, csak havi">Nem, csak havi</label>
+  <label><input type="radio" name="q8" value="Igen">Igen (írd le az árát)</label>
+  <input type="text" name="q8x" placeholder="Éves ár, pl. 350 € / 1700 RON">
+</div>
+
+<div class="q" data-q="Csoportszabályok">
+  <p>9. Vannak csoportszabályok? (pl. a tartalmat tilos megosztani, tiszteletteljes hangnem)</p>
+  <small>Ha igen, beírom őket a felhasználási feltételekbe.</small>
+  <textarea name="q9" placeholder="Írd ide a szabályokat, vagy azt, hogy „nincs”"></textarea>
+</div>
+
+<div class="q" data-q="Ki kezeli a tagokat, ki kapja az értesítést?">
+  <p>10. Ki teszi be és veszi ki a tagokat a csoportból, és ki kapja az automatikus értesítést?</p>
+  <label><input type="checkbox" name="q10" value="Jázmin">Jázmin</label>
+  <label><input type="checkbox" name="q10" value="Tamás">Tamás</label>
+  <label><input type="checkbox" name="q10" value="Más">Más (írd lent)</label>
+  <input type="text" name="q10x" placeholder="Melyik e-mail címre jöjjön az értesítés?">
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>3 · FIZETÉS</span>Stripe és számlázás</legend>
+
+<div class="q" data-q="Stripe-fiók">
+  <p>11. Van már Stripe-fiók a cég nevére?</p>
+  <small>Ha nincs: a stripe.com-on kell regisztrálni a cég adataival és bankszámlájával (kb. 15 perc). Utána a Settings → Team menüben meghívsz engem fejlesztőnek, és a többit én beállítom.</small>
+  <label><input type="radio" name="q11" value="Már van">Már van</label>
+  <label><input type="radio" name="q11" value="Még nincs, megcsinálom">Még nincs, megcsinálom</label>
+  <label><input type="radio" name="q11" value="Segítség kell hozzá">Segítség kell hozzá (pl. hívásban végigmegyünk)</label>
+</div>
+
+<div class="q" data-q="Számlázó program">
+  <p>12. Milyen programmal számláztok most? (e-Factura miatt az előfizetésről is számla kell)</p>
+  <label><input type="radio" name="q12" value="SmartBill">SmartBill</label>
+  <label><input type="radio" name="q12" value="Oblio">Oblio</label>
+  <label><input type="radio" name="q12" value="A könyvelő intézi">A könyvelő intézi</label>
+  <label><input type="radio" name="q12" value="Más">Más (írd lent)</label>
+  <input type="text" name="q12x" placeholder="Egyéb">
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>4 · FACEBOOK-CSOPORT</span>A fizetős csoport</legend>
+
+<div class="q" data-q="FB-csoport">
+  <p>13. Megvan már a fizetős Facebook-csoport?</p>
+  <label><input type="radio" name="q13" value="Igen">Igen (írd be a linkjét)</label>
+  <label><input type="radio" name="q13" value="Még nincs">Még nincs</label>
+  <input type="text" name="q13x" placeholder="https://www.facebook.com/groups/…">
+</div>
+
+<div class="q" data-q="Csatlakozási kérdés">
+  <p>14. Beállíthatjuk a csoportban a csatlakozási kérdést: „Milyen e-mail címmel fizettél?”</p>
+  <small>Ebből látod, hogy kit kell beengedni.</small>
+  <label><input type="radio" name="q14" value="Igen">Igen</label>
+  <label><input type="radio" name="q14" value="Más megoldás kell">Más megoldás kell</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>5 · AZ OLDAL</span>Tartalom</legend>
+
+<div class="q" data-q="Nyelvek">
+  <p>15. Milyen nyelveken legyen az oldal, és melyik legyen a fő?</p>
+  <label><input type="radio" name="q15" value="Román fő, plusz magyar és angol">Román a fő, plusz magyar és angol</label>
+  <label><input type="radio" name="q15" value="Román fő, plusz magyar">Román a fő, plusz magyar</label>
+  <label><input type="radio" name="q15" value="Csak román">Csak román</label>
+  <label><input type="radio" name="q15" value="Más">Más (írd lent)</label>
+  <input type="text" name="q15x" placeholder="Egyéb">
+</div>
+
+<div class="q" data-q="Programok (Work with me)">
+  <p>16. A „Work with me” részben ez a három program van. Aktuálisak még, és van-e mellettük ár?</p>
+  <div class="pre">Thinking into Results (24 hetes mentorprogram) · Confidence Accelerator · Public speaking</div>
+  <textarea name="q16" placeholder="Mi maradjon, mi kerüljön ki, mi kerüljön be, árak"></textarea>
+</div>
+
+<div class="q" data-q="Ingyenes hívás foglalása">
+  <p>17. Hogyan foglaljanak ingyenes bemutatkozó hívást?</p>
+  <label><input type="radio" name="q17" value="WhatsApp-üzenettel">WhatsApp-üzenettel</label>
+  <label><input type="radio" name="q17" value="Naptárból (Calendly vagy hasonló)">Naptárból időpontot választva (Calendly vagy hasonló)</label>
+  <label><input type="radio" name="q17" value="Ne legyen ingyenes hívás">Ne legyen ingyenes hívás</label>
+  <input type="text" name="q17x" placeholder="Ha van már foglaló link, ide">
+</div>
+
+<div class="q" data-q="Hírlevél">
+  <p>18. Van hírlevél-programotok? (az ingyenes ajándékért cserébe e-mail címet kérünk)</p>
+  <label><input type="radio" name="q18" value="MailerLite">MailerLite</label>
+  <label><input type="radio" name="q18" value="Mailchimp">Mailchimp</label>
+  <label><input type="radio" name="q18" value="Nincs, ajánlj egyet">Nincs, ajánlj egyet</label>
+  <label><input type="radio" name="q18" value="Ne legyen hírlevél">Ne legyen hírlevél</label>
+  <label><input type="radio" name="q18" value="Más">Más (írd lent)</label>
+  <input type="text" name="q18x" placeholder="Egyéb">
+</div>
+
+<div class="q" data-q="Ingyenes ajándék">
+  <p>19. Mi legyen az ingyenes ajándék a feliratkozóknak?</p>
+  <small>Most bemutatóként „The Anchor Thought technique” szerepel.</small>
+  <textarea name="q19" placeholder="pl. egy fejezet az e-bookból, egy rövid videó, egy PDF"></textarea>
+</div>
+
+<div class="q" data-q="Videók">
+  <p>20. Milyen videók legyenek az oldalon?</p>
+  <label><input type="radio" name="q20" value="A legfrissebb YouTube Shortsok, maguktól frissülve">A legfrissebb YouTube Shortsok, maguktól frissülve</label>
+  <label><input type="radio" name="q20" value="Pár kiválasztott videó">Pár kiválasztott videó (írd be a linkeket)</label>
+  <textarea name="q20x" placeholder="Videólinkek"></textarea>
+</div>
+
+<div class="q" data-q="Varázsjazzy">
+  <p>21. A magyar közösség (Varázsjazzy): mikorra tervezitek, és legyen addig várólista az oldalon?</p>
+  <textarea name="q21" placeholder="pl. tavasszal, igen legyen várólista"></textarea>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>6 · DOMAIN</span>mindjazzy.com</legend>
+
+<div class="q" data-q="Domain megújítás">
+  <p>22. A mindjazzy.com 2027. január 10-én lejár. Tudod, hogy a Soldigo automatikusan megújítja?</p>
+  <small>Ha nem biztos, kérlek, kérdezz rá náluk minél előbb. Ha lejár, utána csak drágábban lehet visszaszerezni.</small>
+  <label><input type="radio" name="q22" value="Igen, automatikusan megújul">Igen, automatikusan megújul</label>
+  <label><input type="radio" name="q22" value="Rákérdeztem, meghosszabbítják">Rákérdeztem, meghosszabbítják</label>
+  <label><input type="radio" name="q22" value="Nem tudom, megkérdezem">Nem tudom, megkérdezem</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span>7 · EGYÉB</span>Bármi más</legend>
+<div class="q" data-q="Egyéb">
+  <p>23. Van még valami, amit szeretnél az oldalon látni vagy megváltoztatni?</p>
+  <textarea name="q23" placeholder="Bármi eszedbe jut"></textarea>
+</div>
+</fieldset>
+
+<div class="done">
+  <h2>Köszönöm!</h2>
+  <p>Nyomd meg a gombot, majd illeszd be a szöveget a WhatsAppba, és küldd el nekem.</p>
+  <button class="btn" type="button" id="copy">Válaszok másolása</button>
+  <p class="ok" id="ok">Kimásolva! Most illeszd be a WhatsAppba.</p>
+</div>
+</form>
+</div>
+
+<script>
+(function(){
+  var KEY='mj-kerdoiv-v1', f=document.getElementById('f'), qs=[].slice.call(f.querySelectorAll('.q'));
+  document.getElementById('tot').textContent=qs.length;
+  function save(){
+    var d={};[].forEach.call(f.elements,function(el){
+      if(!el.name)return;
+      if(el.type==='radio'||el.type==='checkbox'){if(el.checked)(d[el.name]=d[el.name]||[]).push(el.value)}
+      else if(el.value)d[el.name]=el.value;
+    });
+    try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('saved').textContent='mentve'}catch(e){}
+    count();
+  }
+  function load(){
+    var d;try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){d={}}
+    [].forEach.call(f.elements,function(el){
+      if(!el.name||!(el.name in d))return;
+      if(el.type==='radio'||el.type==='checkbox')el.checked=d[el.name].indexOf(el.value)>-1;
+      else el.value=d[el.name];
+    });
+  }
+  function answer(q){
+    var parts=[];
+    [].forEach.call(q.querySelectorAll('input,textarea'),function(el){
+      if((el.type==='radio'||el.type==='checkbox')){if(el.checked)parts.push(el.value)}
+      else if(el.value.trim())parts.push(el.value.trim());
+    });
+    return parts.join(' — ');
+  }
+  function count(){
+    var n=qs.filter(function(q){return answer(q)}).length;
+    document.getElementById('cnt').textContent=n;
+    document.getElementById('bar').style.width=(n/qs.length*100)+'%';
+  }
+  f.addEventListener('input',save);f.addEventListener('change',save);
+  load();count();
+  document.getElementById('copy').addEventListener('click',function(){
+    var t='Mindjazzy kérdőív — válaszok\n\n'+qs.map(function(q){
+      var title=q.querySelector('p').textContent.split('.')[0];
+      return title+'. '+q.dataset.q+': '+(answer(q)||'(nincs válasz)');
+    }).join('\n');
+    function ok(){document.getElementById('ok').classList.add('on')}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fallback)}else fallback();
+    function fallback(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}
+  });
+})();
+</script>
+</body>
+</html>
