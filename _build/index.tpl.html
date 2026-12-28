@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="{{l}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="icon" href="{{b}}img/favicon.png">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Mindjazzy — Jazz up your life">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="https://bucu135.github.io/mindjazzy-latvanyterv/img/og-gold.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="preload" href="{{b}}fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{b}}fonts/fonts.css">
+<link rel="stylesheet" href="{{b}}styles.css">
+</head>
+<body id="top">
+
+<header class="hdr">
+  <a href="#top" class="hdr-logo"><img src="{{b}}img/mindjazzy-logo-horiz.svg" alt="Mindjazzy"></a>
+  <nav class="nav" aria-label="{{navLabel}}">
+    <a href="#academy">{{nAcademy}}</a><a href="#work">{{nWork}}</a><a href="#videos">{{nVideos}}</a><a href="#shop">{{nShop}}</a><a href="#courses">{{nCourses}}</a><a href="#about">{{nAbout}}</a><a href="#contact">{{nContact}}</a>
+    <span class="nav-line" aria-hidden="true"></span>
+  </nav>
+  <div class="hdr-right">
+    <div class="lang" role="group" aria-label="{{langLabel}}">{{langs}}</div>
+    <a href="#academy" class="btn btn-sm">{{join}}</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mnav" aria-hidden="true">
+  <a href="#academy">{{nAcademy}}</a><a href="#work">{{nWork}}</a><a href="#videos">{{nVideos}}</a><a href="#shop">{{nShop}}</a><a href="#courses">{{nCourses}}</a><a href="#about">{{nAbout}}</a><a href="#contact">{{nContact}}</a>
+  <div class="lang">{{langs}}</div>
+</div>
+
+<main>
+
+<!-- 1 · COVER -->
+<section class="cover">
+  <div class="cover-issue"><span>{{issue}}</span><span lang="en">Jazz up your life</span></div>
+  <h1 class="mast" aria-label="Mindjazzy">MINDJAZZY</h1>
+  <div class="cover-photo"><img src="{{b}}img/jazmin-9.jpg" alt="{{coverAlt}}"></div>
+
+  <div class="lines lines-l">
+    <div class="ln rv"><small>{{l1s}}</small><b>{{l1b}}</b><i>{{l1i}}</i></div>
+    <div class="ln rv"><small>{{l2s}}</small><b>{{l2b}}</b></div>
+  </div>
+  <div class="lines lines-r">
+    <div class="ln rv"><small>{{l3s}}</small><b>{{l3b}}</b><i>{{l3i}}</i></div>
+    <div class="ln rv"><small>{{l4s}}</small><b>{{l4b}}</b></div>
+  </div>
+
+  <div class="cover-cta">
+    <a href="#academy" class="btn">{{join}}</a>
+    {{heroVideo}}
+  </div>
+</section>
+
+<!-- silk ribbon: hero → content -->
+<div class="ribbon" aria-hidden="true">
+  <svg class="ribbon-edge" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 60 C 240 10, 480 10, 720 34 S 1200 58, 1440 12 L1440 60 Z"/></svg>
+  <div class="ribbon-band"><div class="ribbon-track">
+    {{ribbon}}
+  </div></div>
+</div>
+
+<!-- 2 · INTRO -->
+<section class="intro" id="about">
+  <div class="intro-txt">
+    <p class="kicker rv">{{aboutK}}</p>
+    <h2 class="rv">{{aboutH}}</h2>
+    <p class="rv">{{about1}}</p>
+    <p class="rv">{{about2}}</p>
+    <p class="rv">{{about3}}</p>
+    <p class="sig rv">— Jázmin, Mindjazzy</p>
+  </div>
+  <figure class="intro-img rv">
+    <span class="intro-frame"><img src="{{b}}img/jazmin-3.jpg" alt="{{aboutAlt}}"></span>
+    <figcaption>{{aboutCap}}</figcaption>
+  </figure>
+  <ul class="facts">
+    <li class="rv"><b data-count="10">10</b><span>{{f1}}</span></li>
+    <li class="rv"><b data-count="3">3</b><span>{{f2}}</span></li>
+    <li class="rv"><b>RO · HU · EN</b><span>{{f3}}</span></li>
+  </ul>
+</section>
+
+<!-- 2b · ACADEMY — the main goal of the site: paid private Facebook group -->
+<section class="academy" id="academy">
+  <div class="ac-txt">
+    <p class="kicker rv">{{acK}}</p>
+    <h2 class="rv">{{acH}}</h2>
+    <p class="ac-lead rv">{{acLead}}</p>
+    <ul class="ac-list">
+      <li class="rv">{{ac1}}</li>
+      <li class="rv">{{ac2}}</li>
+      <li class="rv">{{ac3}}</li>
+      <li class="rv">{{ac4}}</li>
+      <li class="rv">{{ac5}}</li>
+      <li class="rv">{{ac6}}</li>
+    </ul>
+  </div>
+  <div class="ac-card rv">
+    <p class="ac-tag">{{acTag}}</p>
+    <p class="ac-price"><b>35 €</b><span>{{perMonth}}<br>170 RON</span></p>
+    <p class="ac-fine">{{acFine}}</p>
+    <a href="academy-join.html" class="btn ac-btn">{{join}}</a>
+    <ol class="ac-steps">
+      <li><b>1</b><span>{{st1}}</span></li>
+      <li><b>2</b><span>{{st2}}</span></li>
+      <li><b>3</b><span>{{st3}}</span></li>
+    </ol>
+    <p class="ac-lang">{{acLang}} <a href="{{waWait}}" target="_blank" rel="noopener">{{acWait}}</a>.</p>
+  </div>
+</section>
+
+<!-- 3 · HIGHLIGHT (campaign band) -->
+<section class="feature">
+  <div class="feature-book rv"><img src="{{b}}img/{{feImg}}" alt="{{b2h}}"></div>
+  <div class="feature-txt">
+    <p class="kicker kicker-light rv">{{feK}}</p>
+    <h2 class="rv">{{feH}}</h2>
+    <p class="rv">{{feP}}</p>
+    <div class="feature-cta rv">
+      <a class="btn btn-gold" href="{{feUrl}}" target="_blank" rel="noopener">{{feBtn}}</a>
+      <span class="also">{{feAlso}}</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · WORK WITH ME — the three main programs (Jázmin, 12-28) -->
+<section class="work" id="work">
+  <div class="work-head">
+    <p class="kicker rv">{{wK}}</p>
+    <h2 class="rv">{{wH}}</h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-visual" aria-hidden="true">
+      <img src="{{b}}img/jazmin-10.jpg" alt="" class="wv on" data-i="0">
+      <img src="{{b}}img/jazmin-5.jpg" alt="" class="wv" data-i="1">
+      <img src="{{b}}img/jazmin-7.jpg" alt="" class="wv" data-i="2">
+      <span class="wv-page">p.<b>01</b></span>
+    </div>
+    <ol class="toc">
+      <li class="row on rv" data-i="0">
+        <span class="p">01</span>
+        <div>
+          <small>{{w1s}}</small>
+          <h3>Thinking into Results</h3>
+          <p>{{w1p}}</p>
+          <p class="row-cta"><button class="price-show" type="button" data-price="8 000 €">{{w1price}}</button><a class="more" href="{{waTir}}" target="_blank" rel="noopener">{{w1a}} <span>→</span></a></p>
+        </div>
+      </li>
+      <li class="row rv" data-i="1">
+        <span class="p">02</span>
+        <div>
+          <small>{{w2s}}</small>
+          <h3>{{w2h}}</h3>
+          <p>{{w2p}}</p>
+          <p class="row-cta"><b>1 200 RON</b><a class="more" href="{{selfUrl}}" target="_blank" rel="noopener">{{w2a}} <span>→</span></a></p>
+        </div>
+      </li>
+      <li class="row rv" data-i="2">
+        <span class="p">03</span>
+        <div>
+          <small>{{w3s}}</small>
+          <h3>Steaua ta de Nord</h3>
+          <p>{{w3p}}</p>
+          <p class="row-cta"><b>900 RON</b><a class="more" href="{{starUrl}}" target="_blank" rel="noopener">{{w3a}} <span>→</span></a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5 · FREE GIFT: the free e-books of the shop + a free call -->
+<section class="gift">
+  <div class="gift-card rv">
+    <div class="gift-stamp" aria-hidden="true"><span>{{gStamp}}</span></div>
+    <div class="gift-txt">
+      <p class="kicker">{{gK}}</p>
+      <h2>{{gH}}</h2>
+      <p>{{gP}}</p>
+      <a class="btn" href="{{waCall}}" target="_blank" rel="noopener">{{gA}}</a>
+    </div>
+    <div class="gift-books">
+      <a class="free" href="{{free1}}" target="_blank" rel="noopener"><img src="{{b}}img/free-manifesta-iubirea.webp" alt="" loading="lazy" width="518" height="700"><span lang="ro">{{g1}}</span></a>
+      <a class="free" href="{{free2}}" target="_blank" rel="noopener"><img src="{{b}}img/free-iti-manifesti-fricile.webp" alt="" loading="lazy" width="518" height="700"><span lang="ro">{{g2}}</span></a>
+      <a class="free" href="{{free3}}" target="_blank" rel="noopener"><img src="{{b}}img/free-ce-este-manifestarea.webp" alt="" loading="lazy" width="518" height="700"><span lang="ro">{{g3}}</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · VIDEOS: newest YouTube Shorts, refreshed by .github/workflows/shorts.yml -->
+<section class="videos" id="videos">
+  <div class="videos-head">
+    <div>
+      <p class="kicker kicker-light rv">{{vK}}</p>
+      <h2 class="rv">{{vH}}</h2>
+    </div>
+    <a href="https://www.youtube.com/@Mindjazzy/shorts" target="_blank" rel="noopener" class="yt rv">{{vMore}} <span>↗</span></a>
+  </div>
+  <div class="shorts">
+    {{shorts}}
+  </div>
+</section>
+
+<!-- 7 · SUCCESS STORIES (slots) -->
+<section class="stories">
+  <p class="kicker rv">{{sK}}</p>
+  <h2 class="rv">{{sH}}</h2>
+  <div class="sgrid">
+    <div class="slot rv"><span class="vplay">▶</span><p>Videós vélemény helye</p><small>Tamástól kérjük</small></div>
+    <div class="slot rv"><span class="vplay">▶</span><p>Videós vélemény helye</p><small>Tamástól kérjük</small></div>
+    <div class="slot rv"><span class="vplay">▶</span><p>Videós vélemény helye</p><small>Tamástól kérjük</small></div>
+  </div>
+</section>
+
+<!-- 8 · SPREAD -->
+<section class="spread">
+  <figure class="spread-img"><img src="{{b}}img/jazmin-18.jpg" alt="{{quoteAlt}}" loading="lazy"></figure>
+  <div class="spread-txt">
+    <blockquote class="rv">{{quote}}</blockquote>
+    <p class="rv">— Mindjazzy</p>
+  </div>
+</section>
+
+<!-- 9 · SHOP -->
+<section class="shop" id="shop">
+  <div class="shop-head">
+    <p class="kicker rv">{{shK}}</p>
+    <h2 class="rv">{{shH}}</h2>
+    <p class="rv">{{shP}}</p>
+  </div>
+  <div class="books">
+    <article class="book rv">
+      <div class="book-cover"><img src="{{b}}img/{{b1img}}" alt="" loading="lazy"></div>
+      <div class="book-txt">
+        <small>E-book</small>
+        <h3>{{b1h}}</h3>
+        <p>{{b1p}}</p>
+        <div class="langs">
+          <a href="https://shop.mindjazzy.com/invinge-frica-e-book.html" target="_blank" rel="noopener"><b>RO</b> Învinge frica</a>
+          <a href="https://shop.mindjazzy.com/gyozd-le-a-felemed-e-book.html" target="_blank" rel="noopener"><b>HU</b> Győzd le a félelmed</a>
+          <a href="https://shop.mindjazzy.com/overcome-fear-e-book.html" target="_blank" rel="noopener"><b>EN</b> Overcome fear</a>
+        </div>
+      </div>
+    </article>
+    <article class="book rv">
+      <div class="book-cover"><img src="{{b}}img/{{b2img}}" alt="" loading="lazy"></div>
+      <div class="book-txt">
+        <small>E-book</small>
+        <h3>{{b2h}}</h3>
+        <p>{{b2p}}</p>
+        <div class="langs">
+          <a href="https://shop.mindjazzy.com/transforma-ti-viata-in-21-zile-e-book.html" target="_blank" rel="noopener"><b>RO</b> Transformă-ți viața</a>
+          <a href="https://shop.mindjazzy.com/valtoztasd-meg-az-eleted-21-nap-alatt-ebook.html" target="_blank" rel="noopener"><b>HU</b> Változtasd meg az életed</a>
+          <a href="https://shop.mindjazzy.com/shift-your-life-in-21-days-ebook.html" target="_blank" rel="noopener"><b>EN</b> Shift your life</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 9b · COURSES -->
+<section class="shop courses" id="courses">
+  <div class="shop-head">
+    <p class="kicker rv">{{cK}}</p>
+    <h2 class="rv">{{cH}}</h2>
+    <p class="rv">{{cP}}</p>
+  </div>
+  <div class="books">
+    <article class="book rv">
+      <div class="book-cover"><img src="{{b}}img/course-conceptul-de-sine.webp" alt="" loading="lazy"></div>
+      <div class="book-txt">
+        <small>{{c1s}}</small>
+        <h3>Transformă-ți conceptul de sine</h3>
+        <p>{{c1p}}</p>
+        <p class="price">1 200 RON</p>
+        <div class="langs">
+          <a href="{{selfUrl}}" target="_blank" rel="noopener"><b>RO</b> {{c1a}}</a>
+        </div>
+      </div>
+    </article>
+    <article class="book rv">
+      <div class="book-cover"><img src="{{b}}img/course-steaua-ta-de-nord.webp" alt="" loading="lazy"></div>
+      <div class="book-txt">
+        <small>{{c2s}}</small>
+        <h3>Steaua ta de Nord</h3>
+        <p>{{c2p}}</p>
+        <p class="price">900 RON</p>
+        <div class="langs">
+          <a href="{{starUrl}}" target="_blank" rel="noopener"><b>RO</b> {{c2a}}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 10 · BOOK A CALL -->
+<section class="call" id="contact">
+  <div class="call-img"><img src="{{b}}img/jazmin-14.jpg" alt="{{coAlt}}" loading="lazy"></div>
+  <div class="call-txt">
+    <p class="kicker kicker-light rv">{{coK}}</p>
+    <h2 class="rv">{{coH}}</h2>
+    <p class="rv">{{coP}}</p>
+    <a href="{{waCall}}" target="_blank" rel="noopener" class="btn btn-gold rv">{{coBtn}}</a>
+    <dl class="contact rv">
+      <dt>{{cPhone}}</dt><dd><a href="tel:+40758560015">+40 758 560 015</a></dd>
+      <dt>{{cMail}}</dt><dd><a href="mailto:office@mindjazzy.com">office@mindjazzy.com</a></dd>
+      <dt>{{cFollow}}</dt><dd class="soc">
+        <a href="https://www.instagram.com/mindjazzyinsta/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/mindjazzy" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Mindjazzy" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@mindjazzy" target="_blank" rel="noopener">TikTok</a>
+      </dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <a href="#top" class="ftr-logo"><img src="{{b}}img/mindjazzy-logo-horiz.svg" alt="Mindjazzy — {{top}}"></a>
+  <nav><a href="#academy">{{nAcademy}}</a><a href="#work">{{nWork}}</a><a href="#videos">{{nVideos}}</a><a href="#courses">{{nCourses}}</a><a href="https://shop.mindjazzy.com" target="_blank" rel="noopener">{{nStore}}</a><a href="#contact">{{nContact}}</a></nav>
+  <small>© <span id="yr">2026</span> Mindjazzy · Jazz up your life</small>
+  <div class="ftr-legal"><span>Rubia Optika SRL · CUI RO43531286 · J19/7/2021 · Str. Mihai Eminescu nr. 10, Odorheiu Secuiesc, Harghita</span><span><a href="https://anpc.ro/" target="_blank" rel="noopener">ANPC</a> · <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">{{sal}}</a></span></div>
+</footer>
+
+<div class="vmodal" aria-hidden="true">
+  <button class="vclose" aria-label="{{close}}">✕</button>
+  <div class="vframe"></div>
+</div>
+
+<script src="{{b}}site.js"></script>
+</body>
+</html>

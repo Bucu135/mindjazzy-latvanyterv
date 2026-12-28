@@ -68,6 +68,9 @@
   const rowIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
   rows.forEach(r => rowIO.observe(r));
 
+  // price on request: shown only after a click
+  $$('.price-show').forEach(b => b.addEventListener('click', () => { const p = document.createElement('b'); p.textContent = b.dataset.price; p.tabIndex = -1; b.replaceWith(p); p.focus(); }));
+
   // counters
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting || reduce) return;
@@ -81,6 +84,7 @@
   const modal = $('.vmodal'), frame = $('.vframe');
   const close = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); setTimeout(() => frame.innerHTML = '', 350); };
   $$('[data-video]').forEach(b => b.addEventListener('click', () => {
+    frame.classList.toggle('tall', 'short' in b.dataset);
     frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Mindjazzy video"></iframe>`;
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   }));

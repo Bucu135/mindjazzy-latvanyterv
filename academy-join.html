@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join Academia Mindjazzy</title>
+<title>Intră în Academia Mindjazzy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <style>
   body{background:var(--cream);min-height:100svh;display:flex;flex-direction:column}
@@ -26,6 +25,7 @@
   .jn .ac-price{margin:14px 0 8px}
   .jn .ac-price b{font-size:clamp(56px,5.5vw,80px)}
   .jn-inc{list-style:none;margin-top:22px;display:grid;gap:8px;font-size:15px;color:#E6DCCD}
+  .jn-rules{list-style:none;margin-top:22px;padding-top:20px;border-top:1px solid rgba(207,166,90,.3);display:grid;gap:8px;font-size:14px;color:#CFC3B2}
   .jn-inc li::before{content:"✦  ";color:var(--gold)}
   .pay{background:var(--paper);border:1px solid var(--line);padding:clamp(24px,3.4vw,44px)}
   .pay h2{font:600 26px/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:6px}
@@ -49,30 +49,36 @@
 <p class="demo">Előnézet: a szaggatott keretes helyre kerül a Stripe fizetési ablaka.</p>
 <header class="jn-top">
   <a href="index.html"><img src="img/mindjazzy-logo-horiz.svg" alt="Mindjazzy — home"></a>
-  <div class="jn-steps" aria-label="Steps"><span class="on"><b>1</b>Payment</span><span><b>2</b>Join the group</span></div>
-  <a href="index.html#academy">← Back</a>
+  <div class="jn-steps" aria-label="Steps"><span class="on"><b>1</b>Plata</span><span><b>2</b>Intri în grup</span></div>
+  <a href="index.html#academy">← Înapoi</a>
 </header>
 
 <main class="jn">
   <div>
     <p class="kicker">Academia Mindjazzy</p>
-    <h1>You’re one step<br><em>from the group.</em></h1>
+    <h1>Mai ai un pas<br><em>până în grup.</em></h1>
     <div class="ac-card">
-      <p class="ac-tag">Monthly membership</p>
-      <p class="ac-price"><b>35 €</b><span>/ month<br>170 RON</span></p>
-      <p class="ac-fine">Renews monthly · cancel any time</p>
+      <p class="ac-tag">Abonament lunar</p>
+      <p class="ac-price"><b>35 €</b><span>/ lună<br>170 RON</span></p>
+      <p class="ac-fine">TVA inclus · se reînnoiește lunar</p>
       <ul class="jn-inc">
-        <li>Live teaching &amp; videos</li>
-        <li>Q&amp;A — answers to your questions</li>
-        <li>Challenges &amp; tasks we solve together</li>
-        <li>Help on WhatsApp · accountability</li>
+        <li>Lecții live și video-uri</li>
+        <li>Răspunsuri la întrebările tale (Q&amp;A)</li>
+        <li>Provocări și teme rezolvate împreună</li>
+        <li>Ajutor pe WhatsApp</li>
+      </ul>
+      <ul class="jn-rules">
+        <li>Anulezi oricând și rămâi în grup până la sfârșitul lunii plătite</li>
+        <li>Dacă o plată nu reușește, ai 7 zile să o refaci</li>
+        <li>Luna plătită nu se rambursează</li>
+        <li>Conținutul grupului nu se distribuie, iar tonul este respectuos</li>
       </ul>
     </div>
   </div>
 
   <section class="pay" aria-labelledby="pay-h">
-    <h2 id="pay-h">Payment</h2>
-    <p class="pay-sub">🔒 Secure payment by Stripe — we never see your card details.</p>
+    <h2 id="pay-h">Plata</h2>
+    <p class="pay-sub">🔒 Plată securizată prin Stripe. Noi nu vedem datele cardului tău.</p>
 
     <!-- STRIPE: ide jön az Embedded Checkout (vagy a Payment Link gombja) -->
     <div class="slot-pay" id="stripe-checkout">
@@ -84,9 +90,10 @@
       </div>
     </div>
 
-    <label class="terms"><input type="checkbox" checked disabled> <span>I agree to the <a href="#">Terms</a> and the <a href="#">Privacy policy</a>. The membership renews every month until I cancel it.</span></label>
-    <a href="academy-welcome.html" class="btn">Continue (demo) →</a>
-    <p class="pay-note">After payment you’ll get the link to the private Facebook group right away.</p>
+    <label class="terms"><input type="checkbox" checked disabled> <span>Sunt de acord cu <a href="#">Termenii</a> și cu <a href="#">Politica de confidențialitate</a>. Abonamentul se reînnoiește în fiecare lună, până când îl anulez.</span></label>
+    <label class="terms"><input type="checkbox"> <span>Vreau acces imediat la grup și știu că, odată ce primesc accesul, suma plătită nu se mai rambursează.</span></label>
+    <a href="academy-welcome.html" class="btn">Continuă (demo) →</a>
+    <p class="pay-note">După plată primești imediat linkul grupului privat de Facebook.</p>
   </section>
 </main>
 </body>
