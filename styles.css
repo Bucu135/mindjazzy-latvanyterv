@@ -501,3 +501,5 @@ a.play{text-decoration:none;color:var(--ink)}
 .row-cta b:focus{outline:none}
 @media (max-width:1080px){.feature-book{width:72%}}
 @media (max-width:640px){.slot .vplay{top:32%;width:48px;height:48px;margin:-24px 0 0 -24px}}
+.co-more{margin-top:26px;font-size:16px}
+.co-more a{color:var(--gold);font-weight:600;white-space:nowrap}

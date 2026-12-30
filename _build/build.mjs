@@ -8,7 +8,7 @@ for (const [l, t] of Object.entries(T)) {
   for (const page of ['index', 'academy-join', 'academy-welcome']) {
     const file = page === 'index' ? '' : page + '.html';
     const href = { ro: b + (file || 'index.html'), en: b + 'en/' + (file || 'index.html'), hu: b + 'hu/' + (file || 'index.html') };
-    const v = { ...t, b, l, waCall: WA + encodeURIComponent(t.waCallMsg), waWait: WA + encodeURIComponent(t.waWaitMsg), waTir: WA + encodeURIComponent(t.waTirMsg),
+    const v = { ...t, b, l, waCall: WA + encodeURIComponent(t.waCallMsg), waWait: WA + encodeURIComponent(t.waWaitMsg), waTir: WA + encodeURIComponent(t.waTirMsg), waSes: WA + encodeURIComponent(t.waSesMsg),
       langs: ['ro', 'hu', 'en'].map(x => `<a href="${href[x]}" lang="${x}"${x === l ? ' class="on" aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join(''),
       ribbon: Array(2).fill(t.ribbonItems.map(s => `<span>${s}</span><i>✦</i>`).join('')).join('\n    '),
       shorts: shorts.map(s => `<button class="vcard short rv" data-video="${s.id}" data-short><img src="${b}img/shorts/${s.id}.jpg" alt="" loading="lazy"><span class="vplay">▶</span><span class="vt" lang="ro">${esc(s.title)}</span></button>`).join('\n    ') };
